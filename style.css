@@ -1,0 +1,181 @@
+/* Thiết lập chung và font */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b1a29; /* Màu nền xanh đậm đêm đông */
+    color: #f0f8ff; /* Màu chữ trắng ngà */
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10; /* Đảm bảo nội dung nằm trên tuyết */
+}
+
+/* Tiêu đề chuyên nghiệp */
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    color: #ffcc00; /* Vàng lấp lánh */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    margin-bottom: 40px;
+    animation: pulse 2s infinite alternate; /* Hiệu ứng nhấp nháy nhẹ */
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.03); opacity: 1; }
+}
+
+/* Hộp lời chúc */
+.message-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px 30px;
+    border-radius: 15px;
+    margin: 30px auto;
+    max-width: 600px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px); /* Hiệu ứng mờ ảo */
+}
+
+.greeting-message {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+.signature {
+    margin-top: 20px;
+    font-style: italic;
+    color: #a0c4ff;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* --- Cây Thông Giáng Sinh Chỉn Chu (CSS 3D giả lập) --- */
+.christmas-tree {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    margin: 0px auto 50px;
+    transform: perspective(1000px); /* Kích hoạt 3D */
+}
+
+/* Thân cây */
+.tree-trunk {
+    width: 20px;
+    height: 40px;
+    background-color: #654321;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 5px 5px;
+}
+
+/* Các tầng lá cây */
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #228b22; /* Xanh lá đậm */
+    border-radius: 50%;
+    border: 3px solid #1a701a;
+    box-shadow: inset 0 -10px 10px rgba(0, 0, 0, 0.3), 
+                0 0 15px rgba(34, 139, 34, 0.7); /* Tạo độ sâu và lấp lánh */
+}
+
+.layer-3 {
+    width: 200px;
+    height: 100px;
+    bottom: 30px;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%); /* Hình tam giác */
+}
+
+.layer-2 {
+    width: 150px;
+    height: 80px;
+    bottom: 110px;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.layer-1 {
+    width: 100px;
+    height: 60px;
+    bottom: 170px;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+/* Ngôi sao trên đỉnh */
+.star {
+    position: absolute;
+    top: 150px; /* Điều chỉnh vị trí tương đối với các layer */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: gold;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px gold, 0 0 20px yellow;
+    animation: sparkle 1s infinite alternate; /* Hiệu ứng nhấp nháy */
+    z-index: 20;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.8; text-shadow: 0 0 10px gold; }
+    to { opacity: 1; text-shadow: 0 0 20px gold, 0 0 30px yellow; }
+}
+
+/* Trang trí: Đèn nhấp nháy (sử dụng pseudo-element) */
+/* Thêm các chấm tròn giả lập đèn nhấp nháy trên layer 3 */
+.layer-3::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 80%, red 5px, transparent 6px),
+                radial-gradient(circle at 70% 60%, blue 5px, transparent 6px),
+                radial-gradient(circle at 40% 70%, yellow 5px, transparent 6px),
+                radial-gradient(circle at 90% 90%, #ff6600 5px, transparent 6px),
+                radial-gradient(circle at 25% 65%, lime 5px, transparent 6px);
+    background-size: 100% 100%;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    animation: light-blink 3s infinite;
+}
+
+/* Hiệu ứng nháy đèn */
+@keyframes light-blink {
+    0%, 100% { opacity: 1; }
+    25% { opacity: 0.7; }
+    50% { opacity: 1; }
+    75% { opacity: 0.6; }
+}
+
+/* --- Hiệu ứng tuyết rơi (sẽ được tạo và quản lý bởi script.js) --- */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Quan trọng: Cho phép click xuyên qua tuyết */
+    z-index: 5;
+}
+
+.snowflake {
+    color: #fff;
+    font-size: 1em;
+    position: absolute;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+/* Keyframes cho tuyết rơi sẽ được tạo trong JS để có sự đa dạng */
